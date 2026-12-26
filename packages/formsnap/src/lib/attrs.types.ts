@@ -22,7 +22,7 @@ export type ControlAttrs = {
 	"aria-describedby": string | undefined;
 
 	/** Present when a validation error exists on the field. */
-	"aria-invalid": "true" | undefined;
+	"aria-invalid": boolean | "true" | "false" | undefined;
 
 	/** Present when the field is required. */
 	"aria-required": "true" | undefined;
