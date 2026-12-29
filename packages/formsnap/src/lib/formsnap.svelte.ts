@@ -28,6 +28,7 @@ import type {
 } from "./attrs.types.js";
 import type { FsSuperForm } from "./components/types.js";
 import { useId } from "./internal/utils/id.js";
+import { isTainted } from "./internal/utils/tainted.js";
 
 type SvelteBox<T> = {
 	current: T;
@@ -67,8 +68,9 @@ class FormFieldState<T extends Record<string, unknown>, U extends FormPath<T>> {
 	);
 	tainted = $derived.by(() =>
 		this.#formTainted.current
-			? getValueAtPath(this.#name.current, structuredClone(this.#formTainted.current)) ===
-				true
+			? isTainted(
+					getValueAtPath(this.#name.current, structuredClone(this.#formTainted.current))
+				)
 			: false
 	);
 	errorNode = $state<HTMLElement | null>(null);
@@ -138,7 +140,7 @@ class ElementFieldState<T extends Record<string, unknown>, U extends FormPath<T>
 	);
 	tainted = $derived.by(() =>
 		this.#formTainted.current
-			? getValueAtPath(this.#name.current, this.#formTainted.current) === true
+			? isTainted(getValueAtPath(this.#name.current, this.#formTainted.current))
 			: false
 	);
 	errorNode = $state<HTMLElement | null>(null);
